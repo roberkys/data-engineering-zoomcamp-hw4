@@ -90,3 +90,6 @@ google-*.json
 .env.local
 .env.*.local
 *.env
+# DuckDB CLI binary (local to venv)
+.venv/Scripts/duckdb.exe
+.venv/Scripts/duckdb

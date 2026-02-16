@@ -86,6 +86,8 @@ def create_duckdb_tables(project_root: Path, taxi_types):
 def main():
     parser = argparse.ArgumentParser(description="Download NYC TLC data and load into DuckDB (parquet conversion)")
     parser.add_argument('--sample', action='store_true', help='Only download a small sample (2019-01) for quick testing')
+    parser.add_argument('--types', type=str, help='Comma-separated list of taxi types (yellow,green,fhv)', default='yellow,green')
+    parser.add_argument('--years', type=str, help='Comma-separated list of years', default='2019,2020')
     args = parser.parse_args()
 
     project_root = Path('.').resolve()
@@ -98,10 +100,10 @@ def main():
         months = [1]
         print("Running in sample mode: only 2019-01 will be downloaded")
     else:
-        years = [2019, 2020]
+        years = [int(y) for y in args.years.split(',')]
         months = list(range(1, 13))
 
-    taxi_types = ["yellow", "green"]
+    taxi_types = args.types.split(',')
 
     for taxi_type in taxi_types:
         download_and_convert_files(taxi_type, years, months)
